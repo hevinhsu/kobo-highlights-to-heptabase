@@ -1,0 +1,22 @@
+/target/
+/.env
+/exports/
+/state/
+/.cargo/
+/node_modules/
+/npm-debug.log*
+/.npm-cache/
+
+# Local credentials, app state, IDE and OS files
+.env.*
+**/.env
+.DS_Store
+.idea/
+__pycache__/
+*.pyc
+*.har
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.log

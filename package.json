@@ -1,0 +1,12 @@
+{
+  "name": "kobo-heptabase-bridge",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test bridge/*.test.mjs"
+  },
+  "dependencies": {
+    "linkedom": "^0.18.12",
+    "playwright": "1.56.1"
+  }
+}

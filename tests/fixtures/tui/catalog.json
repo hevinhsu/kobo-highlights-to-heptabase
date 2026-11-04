@@ -1,0 +1,8 @@
+{
+  "complete": true,
+  "fetched_at": "2026-11-03T00:00:00Z",
+  "books": [
+    {"id":"sample-book", "title":"測試書籍", "author":"測試作者", "readable":true},
+    {"id":"sample-preview", "title":"試讀項目", "author":"另一位作者", "readable":false}
+  ]
+}

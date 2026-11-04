@@ -1,0 +1,8 @@
+{
+  "annotations": [
+    {"id":"a","type":"highlight","clientLastModifiedUtc":"2026-11-03T00:00:00Z","highlightedText":"第二章文字","location":{"span":{"chapterFilename":"/OEBPS/Text/section2.xhtml","chapterTitle":"同名章節","chapterIndex":2,"chapterProgress":0.2}}},
+    {"id":"b","type":"highlight","highlightedText":"第一段","noteText":"保留筆記","location":{"span":{"chapterFilename":"/OEBPS/Text/section1.xhtml","chapterTitle":"同名章節","chapterIndex":1,"chapterProgress":0.1}}},
+    {"id":"c","type":"highlight","highlightedText":"第一段","noteText":"保留筆記","location":{"span":{"chapterFilename":"/OEBPS/Text/section1.xhtml","chapterTitle":"同名章節","chapterIndex":1,"chapterProgress":0.1}}}
+  ],
+  "nextPageOffsetToken": null
+}

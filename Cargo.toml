@@ -1,0 +1,12 @@
+[package]
+name = "kobo-heptabase"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.78"
+description = "Prepare chapter-grouped Kobo highlights for Heptabase"
+
+[dependencies]
+serde_json = "=1.0.132"
+crossterm = "=0.27.0"
+unicode-width = "=0.1.12"
+rusqlite = "=0.31.0"
