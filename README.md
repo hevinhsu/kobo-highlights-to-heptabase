@@ -100,7 +100,7 @@ SQLite 以唯讀 transaction 取得一致快照，包含已提交的 WAL 資料�
 
 ## Heptabase 寫入
 
-需要 Heptabase 桌面 App 已登入、已開啟，並在 Settings → AI Features 啟用 CLI。工具目前支援 CLI 0.8.x 與 App 1.119.0 隨附的 CLI（新版 `--version` 回傳 App 版本），無須 API key 或 AI agent；skill 並非執行依賴。
+需要 Heptabase 桌面 App 已登入、已開啟，並在 Settings → AI Features 啟用 CLI。工具不以版本白名單限制執行；版本資訊僅供診斷，相容性由實際指令回應、必要欄位、MD5 衝突檢查及寫入後核對確認。無須 API key 或 AI agent；skill 並非執行依賴。
 
 可在 TUI 手動確認，也可使用一般 CLI：
 

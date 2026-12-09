@@ -80,7 +80,7 @@ ProseMirror 僅由工具的明確格式生成：書名、章節 heading、引用
 
 phase 區分 creating／saving／ready。建卡回應不明時不自動重試；可透過 `sync --book-id ID --recover-card-id UUID --apply` 明確綁定，且須核對初始化內容或完整目標內容，已修改的初始化 card 不會被覆寫。寫入後回應不明但再次讀取已與目標相同時，可以修復本機 state 而不重複寫入。遇到損壞狀態、衝突或程序鎖則停止，不刪除 mapping。
 
-可獨立執行 `sync --book-id ID` 預覽，加入 `--apply` 才寫入。支援 `HEPTABASE_CLI` 指定執行檔；預設使用 PATH 的 heptabase，限制已驗證的 CLI 0.8.x 與 App 1.119.0 隨附的 CLI。新版 `--version` 回傳 App 版本；已確認 `note create/read/save` 的參數與回應契約仍相容，保留 MD5 衝突防護與寫入後讀回核對。只確認本機 card，雲端同步交由 Heptabase App，沒有驗證雲端完成訊號。
+可獨立執行 `sync --book-id ID` 預覽，加入 `--apply` 才寫入。支援 `HEPTABASE_CLI` 指定執行檔；預設使用 PATH 的 heptabase，不設版本白名單。`--version` 僅提供診斷資訊，查詢失敗不阻擋同步；相容性由實際指令成功狀態、JSON 回應與必要欄位驗證，並保留 MD5 衝突防護與寫入後讀回核對。只確認本機 card，雲端同步交由 Heptabase App，沒有驗證雲端完成訊號。
 
 ## 舊流程與研究
 

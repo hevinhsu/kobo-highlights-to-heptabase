@@ -5,6 +5,8 @@ root = pathlib.Path(__file__).parent
 state_path = root / 'remote.json'
 args = sys.argv[1:]
 if args == ['--version']:
+    if (root / 'fail-version').exists():
+        sys.exit(1)
     version_path = root / 'cli-version'
     print(version_path.read_text().strip() if version_path.exists() else '0.8.0')
     sys.exit(0)
