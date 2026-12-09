@@ -49,6 +49,35 @@ fn book(text: &str) -> kobo_heptabase::Book {
     parse_annotations_json(&json!({"nextPageOffsetToken":null,"annotations":[{"id":"a","type":"highlight","highlightedText":text,"noteText":"筆記 < > & *","location":{"span":{"chapterFilename":"c1","chapterTitle":"章節","chapterIndex":0,"chapterProgress":0.1}}}]}).to_string(),"Kobo CLI integration test").unwrap()
 }
 #[test]
+fn app_version_support_preserves_sync_and_rejects_unverified_versions() {
+    let f = Fixture::new();
+    let b = book("新版 App CLI");
+    for version in ["1.120.0", "0.8.", "0.8.bad", "1.119.0 unexpected"] {
+        fs::write(f.root.join("cli-version"), version).unwrap();
+        assert!(f.client.sync(&f.root, "book", &b, true, None).is_err());
+        assert!(!f.root.join("remote.json").exists());
+    }
+    fs::write(f.root.join("cli-version"), "1.119.0").unwrap();
+    assert!(
+        f.client
+            .sync(&f.root, "book", &b, false, None)
+            .unwrap()
+            .needs_write
+    );
+    f.client.sync(&f.root, "book", &b, true, None).unwrap();
+    f.client
+        .sync(&f.root, "book", &book("更新內容"), true, None)
+        .unwrap();
+    assert!(
+        !f.client
+            .sync(&f.root, "book", &book("更新內容"), false, None)
+            .unwrap()
+            .needs_write
+    );
+    assert_eq!(f.remote()["creates"], 1);
+    assert_eq!(f.remote()["saves"], 2);
+}
+#[test]
 fn preview_create_update_skip_and_protect_manual_edits() {
     let f = Fixture::new();
     let b = book("第一筆");

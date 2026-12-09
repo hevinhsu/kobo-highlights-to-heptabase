@@ -5,7 +5,8 @@ root = pathlib.Path(__file__).parent
 state_path = root / 'remote.json'
 args = sys.argv[1:]
 if args == ['--version']:
-    print('0.8.0')
+    version_path = root / 'cli-version'
+    print(version_path.read_text().strip() if version_path.exists() else '0.8.0')
     sys.exit(0)
 state = json.loads(state_path.read_text()) if state_path.exists() else {'creates': 0, 'saves': 0, 'revision': 0}
 def persist():

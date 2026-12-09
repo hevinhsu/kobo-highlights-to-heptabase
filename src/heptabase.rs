@@ -64,6 +64,13 @@ fn uuid(id: &str) -> bool {
             }
         })
 }
+fn supported_version(version: &str) -> bool {
+    let version = version.trim();
+    version == "1.119.0"
+        || version
+            .strip_prefix("0.8.")
+            .is_some_and(|patch| !patch.is_empty() && patch.bytes().all(|c| c.is_ascii_digit()))
+}
 fn string<'a>(v: &'a Value, key: &str) -> Result<&'a str, String> {
     v[key]
         .as_str()
@@ -211,8 +218,10 @@ impl Client {
             let raw = fs::read(&output).map_err(|e| e.to_string())?;
             if args == ["--version"] {
                 let version = String::from_utf8_lossy(&raw);
-                if !status.success() || !version.trim().starts_with("0.8.") {
-                    return Err("目前僅驗證 Heptabase CLI 0.8.x；請確認 CLI 版本".into());
+                if !status.success() || !supported_version(&version) {
+                    return Err(
+                        "目前僅驗證 Heptabase CLI 0.8.x 與 App 1.119.0；請確認 CLI 版本".into(),
+                    );
                 }
                 return Ok(Value::Null);
             }
